@@ -1,70 +1,126 @@
-# Getting Started with Create React App
+# Movie Explorer 🎬
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple React application to search movies using the [TMDB (The Movie Database) API](https://www.themoviedb.org/).  
+The app supports:
 
-## Available Scripts
+- 🔍 Searching movies by keyword  
+- 📄 Pagination between result pages  
+- 🎴 Displaying poster, rating and overview for each movie  
 
-In the project directory, you can run:
+This project is built as a **portfolio/demo project** to practice React fundamentals.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Live Demo (optional)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+> If you deploy the project (Netlify, Vercel, etc.), add the link here.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠 Tech Stack
 
-### `npm run build`
+- **React**
+- **Axios**
+- **TMDB API**
+- **CSS**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📦 Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1️⃣ Clone the repository
 
-### `npm run eject`
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+cd YOUR_REPO_NAME
+npm install
+# or
+yarn install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+🔑 Environment Variables
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This project uses a TMDB API token.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create a .env file in the root directory:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+REACT_APP_TMDB_TOKEN=your_tmdb_token_here
 
-## Learn More
+🔐 Note about the API token
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Normally, API keys and tokens should NOT be committed to a public repository.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+However:
 
-### Code Splitting
+This is a frontend-only portfolio project
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+TMDB API tokens are designed to be shown publicly
 
-### Analyzing the Bundle Size
+This project intentionally keeps the .env visible so the app works immediately without setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+For best practices, you may instead:
 
-### Making a Progressive Web App
+Add .env to .gitignore
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Create .env.example:
 
-### Advanced Configuration
+REACT_APP_TMDB_TOKEN=WRITE_YOUR_TOKEN_HERE
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+▶️ Run the development server
+npm start
+# or
+yarn start
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The app will run at:
 
-### `npm run build` fails to minify
+http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+🔍 Features
+🔎 Movie Search
+
+Type a keyword (e.g. “Matrix”, “Avatar”) and the app will fetch matching movies from TMDB.
+
+📄 Pagination
+
+Use Next / Prev buttons to browse through pages.
+
+Under the hood:
+
+const [page, setPage] = useState(1);
+
+useEffect(() => {
+  // axios request with { page }
+}, [searchQuery, page]);
+
+🎴 Movie Cards
+
+Each movie card displays:
+
+Title
+
+Poster image
+
+IMDB-like vote average
+
+Short overview
+
+📂 Project Structure (simplified)
+src/
+  components/
+    header/
+    search-bar/
+    movie-list/
+    movie-card/
+    pagination/
+  App.jsx
+  App.css
+
+🔮 Possible Improvements
+
+Add loading & error states
+
+Add filters (year, rating, language)
+
+Add movie detail page
+
+Add dark/light theme toggle
